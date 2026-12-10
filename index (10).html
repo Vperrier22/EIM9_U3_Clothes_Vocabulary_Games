@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clothes and accessories – Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Chewy&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#2e9e5b; --green-dark:#1f7442; --green-light:#e3f5ea;
+    --yellow:#ffd23f; --yellow-light:#fff7d6;
+    --red:#e5484d; --red-light:#fde8e8;
+    --ink:#24323a; --muted:#6b7a82; --bg:#f6fbf3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;padding:26px 20px 70px;text-align:center}
+  header h1{font-family:'Chewy',cursive;font-size:2.6rem;margin:0;letter-spacing:1px}
+  header p{margin:6px 0 0;font-weight:600;opacity:.95}
+  .wrap{max-width:980px;margin:-50px auto 40px;padding:0 16px}
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+  .tab{background:#fff;border:3px solid transparent;border-radius:18px;padding:14px 10px;cursor:pointer;text-align:center;
+       box-shadow:0 4px 14px rgba(0,0,0,.08);font-family:inherit;font-weight:800;font-size:1rem;color:var(--ink);transition:.15s}
+  .tab .ic{font-size:1.8rem;display:block;margin-bottom:4px}
+  .tab small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
+  .tab:hover{transform:translateY(-2px)}
+  .tab.active{border-color:var(--yellow);background:var(--yellow-light)}
+  .tab.done::after{content:" ✔";color:var(--green)}
+  .card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .card h2{font-family:'Chewy',cursive;color:var(--green-dark);font-size:1.9rem;margin:0 0 4px}
+  .consigne{background:var(--yellow-light);border-left:6px solid var(--yellow);border-radius:12px;padding:10px 14px;margin:10px 0 18px;font-weight:600}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-weight:800}
+  .progress{flex:1;min-width:150px;height:14px;background:#eef2ee;border-radius:10px;overflow:hidden}
+  .progress div{height:100%;background:linear-gradient(90deg,var(--green),#5cc98a);width:0;transition:.3s}
+  .btn{background:var(--green);color:#fff;border:none;border-radius:14px;padding:10px 18px;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 3px 0 var(--green-dark)}
+  .btn:active{transform:translateY(2px);box-shadow:none}
+  .btn.yellow{background:var(--yellow);color:var(--ink);box-shadow:0 3px 0 #d9ad1d}
+  .btn.ghost{background:#eef2ee;color:var(--ink);box-shadow:0 3px 0 #cfd8cf}
+  .hidden{display:none!important}
+  .speak{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:0 4px}
+
+  /* Paires */
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .tile{background:var(--green-light);border:3px solid transparent;border-radius:14px;padding:12px;font-weight:800;font-size:1.05rem;cursor:pointer;text-align:center;transition:.15s;user-select:none}
+  .tile.fr{background:var(--yellow-light)}
+  .tile.sel{border-color:var(--green-dark);transform:scale(1.03)}
+  .tile.ok{background:var(--green);color:#fff;cursor:default;opacity:.55}
+  .tile.bad{background:var(--red-light);border-color:var(--red);animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* Classement */
+  .pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;padding:12px;border:3px dashed #d5e3d5;border-radius:16px;margin-bottom:14px}
+  .chip{background:#fff;border:2px solid #cfe0cf;border-radius:30px;padding:8px 14px;font-weight:800;cursor:pointer;user-select:none}
+  .chip.sel{background:var(--yellow);border-color:#d9ad1d}
+  .chip.ok{background:var(--green);color:#fff;border-color:var(--green);cursor:default}
+  .chip.bad{background:var(--red-light);border-color:var(--red);animation:shake .35s}
+  .boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{border-radius:18px;padding:14px;min-height:170px;cursor:pointer;border:3px solid transparent}
+  .box h3{margin:0 0 10px;text-align:center;font-family:'Chewy',cursive;font-size:1.5rem}
+  .box.c{background:var(--green-light)} .box.a{background:var(--yellow-light)}
+  .box.target{border-color:var(--green-dark)}
+  .box .inside{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+
+  /* QCM image */
+  .bigpic{font-size:6rem;text-align:center;margin:6px 0 16px;line-height:1}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{background:var(--green-light);border:3px solid transparent;border-radius:14px;padding:14px;font-family:inherit;font-weight:800;font-size:1.1rem;cursor:pointer}
+  .opt:hover{border-color:var(--green)}
+  .opt.ok{background:var(--green);color:#fff}
+  .opt.bad{background:var(--red-light);border-color:var(--red)}
+
+  /* Lettres / écriture */
+  .clue{text-align:center;font-size:1.4rem;font-weight:800;margin:6px 0 4px}
+  .clue .emo{font-size:3rem;display:block}
+  .answer{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:56px;margin:14px 0}
+  .slot{width:44px;height:50px;border-radius:10px;background:#eef2ee;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;border-bottom:4px solid #cfd8cf}
+  .letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+  .letter{width:46px;height:50px;border-radius:12px;background:var(--yellow);border:none;font-family:inherit;font-size:1.5rem;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #d9ad1d}
+  .letter:disabled{opacity:.25;cursor:default}
+  .write{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .write input{font-family:inherit;font-size:1.3rem;font-weight:800;padding:10px 14px;border-radius:14px;border:3px solid #cfe0cf;min-width:240px;text-align:center}
+  .write input:focus{outline:none;border-color:var(--green)}
+  .feedback{text-align:center;font-weight:800;min-height:28px;font-size:1.1rem}
+  .feedback.ok{color:var(--green-dark)} .feedback.bad{color:var(--red)}
+  .center{text-align:center}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+  .win{text-align:center;padding:20px}
+  .win .big{font-size:4rem}
+  .win h3{font-family:'Chewy',cursive;font-size:2rem;color:var(--green-dark);margin:6px 0}
+
+  /* Lexique */
+  table{width:100%;border-collapse:separate;border-spacing:0 6px}
+  td{background:var(--green-light);padding:8px 12px;font-weight:700}
+  td:first-child{border-radius:12px 0 0 12px;font-weight:900}
+  td:last-child{border-radius:0 12px 12px 0;text-align:right}
+  .lexgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .lexgrid h3{font-family:'Chewy',cursive;color:var(--green-dark);margin:0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px}
+  @media(max-width:640px){.boxes,.lexgrid{grid-template-columns:1fr}.opts{grid-template-columns:1fr}header h1{font-size:2rem}.slot,.letter{width:38px;height:44px;font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>👕 Clothes and accessories 🧢</h1>
+  <p>Anglais · niveau A1 · 6 activités pour apprendre le vocabulaire</p>
+</header>
+
+<div class="wrap">
+  <nav class="menu" id="menu"></nav>
+  <main class="card" id="stage"></main>
+</div>
+<footer>V. Kalinijabo · Clothes and accessories</footer>
+
+<script>
+const WORDS = [
+  {en:"belt",fr:"ceinture",cat:"c",emo:""},
+  {en:"boots",fr:"bottes",cat:"c",emo:"👢"},
+  {en:"coat",fr:"manteau",cat:"c",emo:"🧥"},
+  {en:"dress",fr:"robe",cat:"c",emo:"👗"},
+  {en:"gloves",fr:"gants",cat:"c",emo:"🧤"},
+  {en:"jacket",fr:"veste",cat:"c",emo:""},
+  {en:"jeans",fr:"jean",cat:"c",emo:"👖"},
+  {en:"scarf",fr:"écharpe",cat:"c",emo:"🧣"},
+  {en:"shirt",fr:"chemise",cat:"c",emo:"👔"},
+  {en:"shoes",fr:"chaussures",cat:"c",emo:"👞"},
+  {en:"slippers",fr:"chaussons",cat:"c",emo:""},
+  {en:"socks",fr:"chaussettes",cat:"c",emo:"🧦"},
+  {en:"sweatshirt",fr:"sweat-shirt",cat:"c",emo:""},
+  {en:"tracksuit",fr:"survêtement",cat:"c",emo:""},
+  {en:"trainers",fr:"chaussures de sport",cat:"c",emo:"👟"},
+  {en:"trousers",fr:"pantalon",cat:"c",emo:""},
+  {en:"T-shirt",fr:"t-shirt",cat:"c",emo:"👕"},
+  {en:"cap",fr:"casquette",cat:"a",emo:"🧢"},
+  {en:"earrings",fr:"boucles d'oreille",cat:"a",emo:""},
+  {en:"flip-flops",fr:"tongs",cat:"a",emo:"🩴"},
+  {en:"headphones",fr:"casque (à écouteurs)",cat:"a",emo:"🎧"},
+  {en:"necklace",fr:"collier",cat:"a",emo:""},
+  {en:"purse",fr:"porte-monnaie",cat:"a",emo:"👛"},
+  {en:"sunglasses",fr:"lunettes de soleil",cat:"a",emo:"🕶️"},
+  {en:"tights",fr:"collant",cat:"a",emo:""},
+  {en:"wallet",fr:"portefeuille",cat:"a",emo:""},
+  {en:"watch",fr:"montre",cat:"a",emo:"⌚"}
+];
+
+const ACTS = [
+  {id:"lex",ic:"📖",name:"Lexique",sub:"Écoute et lis"},
+  {id:"pairs",ic:"🔗",name:"Paires",sub:"Anglais ↔ français"},
+  {id:"sort",ic:"🗂️",name:"Classement",sub:"Clothes ou accessories ?"},
+  {id:"pic",ic:"🖼️",name:"Images",sub:"Quel est le mot ?"},
+  {id:"scramble",ic:"🔤",name:"Lettres mélangées",sub:"Remets dans l'ordre"},
+  {id:"write",ic:"✏️",name:"Écris le mot",sub:"Du français à l'anglais"}
+];
+const done = new Set();
+
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const norm = s => s.toLowerCase().replace(/[\s\-]/g,"").trim();
+function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="en-GB"; u.rate=.85; speechSynthesis.speak(u);}catch(e){} }
+const spk = w => `<button class="speak" title="Écouter" onclick="say('${w}')">🔊</button>`;
+const stage = document.getElementById("stage");
+
+function buildMenu(active){
+  document.getElementById("menu").innerHTML = ACTS.map(a=>
+    `<button class="tab ${a.id===active?'active':''} ${done.has(a.id)?'done':''}" onclick="open_('${a.id}')"><span class="ic">${a.ic}</span>${a.name}<small>${a.sub}</small></button>`).join("");
+}
+function open_(id){ buildMenu(id); ({lex,pairs,sort,pic,scramble,write})[id](); window.scrollTo({top:0,behavior:"smooth"}); }
+function bar(label,n,total){ return `<div class="bar"><span>${label}</span><div class="progress"><div style="width:${total?n/total*100:0}%"></div></div><span>${n} / ${total}</span></div>`; }
+function win(id,msg,again){
+  done.add(id); buildMenu(id);
+  stage.innerHTML = `<div class="win"><div class="big">🏆</div><h3>Well done!</h3><p style="font-weight:700">${msg}</p>
+  <div class="row"><button class="btn" onclick="${again}">Recommencer</button>
+  <button class="btn yellow" onclick="next('${id}')">Activité suivante ➜</button></div></div>`;
+}
+function next(id){ const i=ACTS.findIndex(a=>a.id===id); open_(ACTS[(i+1)%ACTS.length].id); }
+
+/* 1. Lexique */
+function lex(){
+  const t = c => `<table>${WORDS.filter(w=>w.cat===c).map(w=>`<tr><td>${w.emo?w.emo+" ":""}${w.en} ${spk(w.en)}</td><td>${w.fr}</td></tr>`).join("")}</table>`;
+  stage.innerHTML = `<h2>📖 Lexique</h2>
+  <div class="consigne">Lis les mots et clique sur 🔊 pour écouter la prononciation. Répète chaque mot à voix haute !</div>
+  <div class="lexgrid"><div><h3>Clothes</h3>${t("c")}</div><div><h3>Accessories</h3>${t("a")}</div></div>
+  <div class="row"><button class="btn yellow" onclick="next('lex')">Commencer les activités ➜</button></div>`;
+}
+
+/* 2. Paires */
+let P;
+function pairs(){ P={rounds:[],r:0,found:0,err:0}; const s=shuffle(WORDS); for(let i=0;i<s.length;i+=7)P.rounds.push(s.slice(i,i+7)); pairsRound(); }
+function pairsRound(){
+  const set=P.rounds[P.r]; P.sel=null; P.left=set.length;
+  const en=shuffle(set), fr=shuffle(set);
+  stage.innerHTML = `<h2>🔗 Paires</h2>
+  <div class="consigne">Clique sur un mot anglais, puis sur sa traduction en français.</div>
+  ${bar(`Série ${P.r+1} / ${P.rounds.length}`,P.found,WORDS.length)}
+  <div class="pairs"><div class="col">${en.map(w=>`<div class="tile en" data-k="${w.en}">${w.en}</div>`).join("")}</div>
+  <div class="col">${fr.map(w=>`<div class="tile fr" data-k="${w.en}">${w.fr}</div>`).join("")}</div></div>`;
+  stage.querySelectorAll(".tile").forEach(t=>t.onclick=()=>pairClick(t));
+}
+function pairClick(t){
+  if(t.classList.contains("ok"))return;
+  if(!P.sel || P.sel.classList.contains(t.classList.contains("en")?"en":"fr")){
+    if(P.sel)P.sel.classList.remove("sel");
+    P.sel=t; t.classList.add("sel"); if(t.classList.contains("en"))say(t.dataset.k); return;
+  }
+  const a=P.sel; a.classList.remove("sel"); P.sel=null;
+  if(a.dataset.k===t.dataset.k){
+    a.classList.add("ok"); t.classList.add("ok"); P.found++; P.left--;
+    stage.querySelector(".progress div").style.width=P.found/WORDS.length*100+"%";
+    stage.querySelector(".bar span:last-child").textContent=`${P.found} / ${WORDS.length}`;
+    if(!P.left){ P.r++; setTimeout(()=> P.r<P.rounds.length?pairsRound():win("pairs",`Tu as trouvé les ${WORDS.length} paires avec ${P.err} erreur(s).`,"pairs()"),600); }
+  } else { P.err++; [a,t].forEach(x=>{x.classList.add("bad");setTimeout(()=>x.classList.remove("bad"),400)}); }
+}
+
+/* 3. Classement */
+let S;
+function sort(){
+  S={sel:null,n:0,err:0};
+  stage.innerHTML = `<h2>🗂️ Classement</h2>
+  <div class="consigne">Clique sur un mot, puis sur la bonne boîte : est-ce un vêtement (<b>clothes</b>) ou un accessoire (<b>accessories</b>) ?</div>
+  <div id="sbar">${bar("Mots classés",0,WORDS.length)}</div>
+  <div class="pool" id="pool">${shuffle(WORDS).map(w=>`<span class="chip" data-c="${w.cat}" data-k="${w.en}">${w.en}</span>`).join("")}</div>
+  <div class="boxes"><div class="box c" data-c="c"><h3>👕 Clothes</h3><div class="inside"></div></div>
+  <div class="box a" data-c="a"><h3>🧢 Accessories</h3><div class="inside"></div></div></div>`;
+  stage.querySelectorAll("#pool .chip").forEach(c=>c.onclick=()=>{
+    stage.querySelectorAll(".chip.sel").forEach(x=>x.classList.remove("sel"));
+    S.sel=c; c.classList.add("sel"); say(c.dataset.k);
+    stage.querySelectorAll(".box").forEach(b=>b.classList.add("target"));
+  });
+  stage.querySelectorAll(".box").forEach(b=>b.onclick=()=>{
+    if(!S.sel)return; const c=S.sel;
+    stage.querySelectorAll(".box").forEach(x=>x.classList.remove("target"));
+    if(c.dataset.c===b.dataset.c){
+      c.classList.remove("sel"); c.classList.add("ok"); c.onclick=null; b.querySelector(".inside").appendChild(c); S.sel=null; S.n++;
+      document.getElementById("sbar").innerHTML=bar("Mots classés",S.n,WORDS.length);
+      if(S.n===WORDS.length)setTimeout(()=>win("sort",`Tous les mots sont classés ! Erreurs : ${S.err}.`,"sort()"),600);
+    } else { S.err++; c.classList.remove("sel"); c.classList.add("bad"); setTimeout(()=>c.classList.remove("bad"),400); S.sel=null; }
+  });
+}
+
+/* 4. Images */
+let Q;
+function pic(){ Q={list:shuffle(WORDS.filter(w=>w.emo)),i:0,score:0}; picQ(); }
+function picQ(){
+  const w=Q.list[Q.i];
+  const opts=shuffle([w,...shuffle(WORDS.filter(x=>x!==w)).slice(0,3)]);
+  stage.innerHTML = `<h2>🖼️ Images</h2>
+  <div class="consigne">Regarde l'image et choisis le bon mot en anglais.</div>
+  ${bar("Questions",Q.i,Q.list.length)}
+  <div class="bigpic">${w.emo}</div>
+  <div class="opts">${opts.map(o=>`<button class="opt" data-k="${o.en}">${o.en}</button>`).join("")}</div>
+  <div class="feedback" id="fb"></div>`;
+  let tried=false;
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===w.en){
+      b.classList.add("ok"); if(!tried)Q.score++; say(w.en);
+      stage.querySelectorAll(".opt").forEach(x=>x.onclick=null);
+      document.getElementById("fb").className="feedback ok"; document.getElementById("fb").textContent=`✔ ${w.en} = ${w.fr}`;
+      setTimeout(()=>{Q.i++; Q.i<Q.list.length?picQ():win("pic",`Score : ${Q.score} / ${Q.list.length} du premier coup.`,"pic()")},1200);
+    } else { tried=true; b.classList.add("bad"); b.onclick=null; document.getElementById("fb").className="feedback bad"; document.getElementById("fb").textContent="Essaie encore !"; }
+  });
+}
+
+/* 5. Lettres mélangées */
+let L;
+function scramble(){ L={list:shuffle(WORDS).slice(0,12),i:0,score:0}; scrQ(); }
+function scrQ(){
+  const w=L.list[L.i]; const target=w.en.toUpperCase().replace(/[^A-Z]/g,"");
+  let letters=shuffle(target.split("")); while(letters.join("")===target && target.length>1) letters=shuffle(letters);
+  L.cur=[]; L.target=target; L.w=w; L.helped=false;
+  stage.innerHTML = `<h2>🔤 Lettres mélangées</h2>
+  <div class="consigne">Clique sur les lettres dans le bon ordre pour écrire le mot anglais. (Les tirets « - » ne sont pas comptés.)</div>
+  ${bar("Mots",L.i,L.list.length)}
+  <div class="clue">${w.emo?`<span class="emo">${w.emo}</span>`:""}${w.fr}</div>
+  <div class="answer" id="ans">${target.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
+  <div class="letters">${letters.map((l,i)=>`<button class="letter" data-i="${i}">${l}</button>`).join("")}</div>
+  <div class="feedback" id="fb"></div>
+  <div class="row"><button class="btn ghost" onclick="scrUndo()">↩ Effacer</button><button class="btn ghost" onclick="scrHint()">💡 Indice</button></div>`;
+  stage.querySelectorAll(".letter").forEach(b=>b.onclick=()=>{ if(L.cur.length>=target.length)return; L.cur.push(b); b.disabled=true; scrDraw(); });
+}
+function scrDraw(){
+  const slots=stage.querySelectorAll(".slot"); slots.forEach((s,i)=>s.textContent=L.cur[i]?L.cur[i].textContent:"");
+  if(L.cur.length===L.target.length){
+    const fb=document.getElementById("fb");
+    if(L.cur.map(b=>b.textContent).join("")===L.target){
+      fb.className="feedback ok"; fb.textContent=`✔ Bravo : ${L.w.en}`; say(L.w.en); if(!L.helped)L.score++;
+      setTimeout(()=>{L.i++; L.i<L.list.length?scrQ():win("scramble",`Score : ${L.score} / ${L.list.length} sans erreur ni indice.`,"scramble()")},1200);
+    } else { fb.className="feedback bad"; fb.textContent="Pas tout à fait… Efface et réessaie !"; L.helped=true; }
+  }
+}
+function scrUndo(){ const b=L.cur.pop(); if(b){b.disabled=false; document.getElementById("fb").textContent=""; scrDraw();} }
+function scrHint(){ L.helped=true; while(L.cur.length){L.cur.pop().disabled=false;} document.getElementById("fb").className="feedback"; document.getElementById("fb").textContent=`Le mot commence par « ${L.target[0]} » et a ${L.target.length} lettres.`; scrDraw(); }
+
+/* 6. Écris le mot */
+let W;
+function write(){ W={list:shuffle(WORDS).slice(0,15),i:0,score:0}; wrQ(); }
+function wrQ(){
+  const w=W.list[W.i]; W.tries=0;
+  stage.innerHTML = `<h2>✏️ Écris le mot</h2>
+  <div class="consigne">Écris le mot en anglais, puis appuie sur « Vérifier » (ou sur la touche Entrée).</div>
+  ${bar("Mots",W.i,W.list.length)}
+  <div class="clue">${w.emo?`<span class="emo">${w.emo}</span>`:""}${w.fr}</div>
+  <div class="write"><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="in English…"><button class="btn" id="chk">Vérifier</button></div>
+  <div class="feedback" id="fb"></div>
+  <div class="row"><button class="btn ghost" id="hint">💡 Indice</button></div>`;
+  const inp=document.getElementById("inp"), fb=document.getElementById("fb"); inp.focus();
+  const check=()=>{
+    if(!inp.value.trim())return;
+    if(norm(inp.value)===norm(w.en)){
+      if(W.tries===0)W.score++; fb.className="feedback ok"; fb.textContent=`✔ Correct : ${w.en}`; say(w.en); inp.disabled=true;
+      setTimeout(()=>{W.i++; W.i<W.list.length?wrQ():win("write",`Score : ${W.score} / ${W.list.length} du premier coup.`,"write()")},1200);
+    } else {
+      W.tries++; fb.className="feedback bad";
+      if(W.tries>=3){ fb.textContent=`La réponse était : ${w.en}`; inp.disabled=true; say(w.en);
+        setTimeout(()=>{W.i++; W.i<W.list.length?wrQ():win("write",`Score : ${W.score} / ${W.list.length} du premier coup.`,"write()")},2200);
+      } else fb.textContent=`Essaie encore ! (essai ${W.tries}/3)`;
+    }
+  };
+  document.getElementById("chk").onclick=check;
+  inp.onkeydown=e=>{if(e.key==="Enter")check();};
+  document.getElementById("hint").onclick=()=>{W.tries=Math.max(W.tries,1); fb.className="feedback"; fb.textContent=`Indice : ${w.en[0]}${w.en.slice(1).replace(/[A-Za-z]/g," _")}`;};
+}
+
+open_("lex");
+</script>
+</body>
+</html>
